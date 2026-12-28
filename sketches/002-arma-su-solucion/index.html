@@ -90,12 +90,15 @@ h2.t{font-family:var(--font-head);font-weight:700;font-size:clamp(1.5rem,2.8vw,2
 .paso h3{font-family:var(--font-head);font-size:1rem;margin-top:4px}
 .paso:not(:last-child)::after{content:"›";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--orange);font-size:1.3rem;font-weight:700}
 /* tecnologías */
-.techs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.techs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .tech{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:var(--radius);padding:22px}
 .tech .pais{font-family:var(--font-mono);font-size:.72rem;color:var(--gray)}
 .tech h3{font-family:var(--font-head);font-size:1.1rem;margin:6px 0}
 .tech p{font-size:.9rem;color:var(--gray)}
 .tech a{display:inline-block;margin-top:10px;font-family:var(--font-head);font-weight:700;color:var(--accent-ink);text-decoration:none;font-size:.9rem}
+/* anotación de sketch: texto que NO sale en el sitio definitivo */
+.nota-sketch{color:#C62828;text-decoration:line-through;text-decoration-thickness:2px}
+.nota-sketch::after{content:" — no sale en el sitio definitivo";text-decoration:none;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.04em}
 /* experiencia */
 .casos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .caso{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
@@ -174,6 +177,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);color:var(--gray);p
         <button class="pieza" type="button" aria-pressed="false"><span class="cuad">✓</span><span><span class="nom">Verificación del paso interno</span><br><span class="fir">PIPELINE INNOVATIONS</span></span></button>
         <button class="pieza" type="button" aria-pressed="false"><span class="cuad">✓</span><span><span class="nom">Limpieza configurada a la línea</span><br><span class="fir">RPC-TEC · raspado y cepillado según su paso interno</span></span></button>
         <button class="pieza" type="button" aria-pressed="false"><span class="cuad">✓</span><span><span class="nom">Verificación de la limpieza con datos</span><br><span class="fir">SENTRIS · DEEPSENSE</span></span></button>
+        <button class="pieza" type="button" aria-pressed="false"><span class="cuad">✓</span><span><span class="nom">Protección contra corrosión bajo aislamiento</span><br><span class="fir">INTEGRITY PRODUCTS</span></span></button>
       </div>
       <p class="tray-res" id="resumen">Piezas seleccionadas: <b>0</b></p>
       <a class="btn btn-orange" href="#contacto">Llevar estas piezas al formulario</a>
@@ -192,7 +196,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);color:var(--gray);p
     <div class="sec-head">
       <div class="num">03 · SOLUCIONES</div>
       <h2 class="t">¿Qué problema necesita resolver?</h2>
-      <p class="sub">Partimos del problema del cliente, no de las marcas.</p>
+      <p class="sub nota-sketch">Partimos del problema del cliente, no de las marcas.</p>
     </div>
     <div class="probs">
       <div class="prob rev"><span class="n">01</span><div><h3>Verificación del paso interno antes de limpiar o inspeccionar</h3><p>Si no se conoce la geometría interna, pasar una herramienta rígida puede terminar en un atascamiento.</p><a href="#">Ver solución ›</a></div></div>
@@ -225,12 +229,14 @@ footer{background:var(--bg);border-top:1px solid var(--line);color:var(--gray);p
   <div class="wrap">
     <div class="sec-head">
       <div class="num">05 · TECNOLOGÍAS</div>
-      <h2 class="t">Representamos tecnología de Suiza, Italia y Reino Unido.</h2>
+      <h2 class="t">Representamos tecnología de Suiza, Italia, Reino Unido y Canadá.</h2>
+      <p class="sub">Las tecnologías representadas aportan más valor cuando las soluciones convencionales no son suficientes: los retos operacionales, de integridad y de riesgo requieren soluciones avanzadas que entregan resultados reales en problemas complejos.</p>
     </div>
     <div class="techs">
       <div class="tech rev"><div class="pais">SUIZA</div><h3>RPC-Tec Technology</h3><p>Limpieza configurada a la línea: tecnología Reinhart desde 1952, herramientas a medida de 2″ a 96″.</p><a href="#">Ver tecnología ›</a></div>
       <div class="tech rev"><div class="pais">ITALIA</div><h3>Sentris Tech · DeepSense</h3><p>Verificación con datos: sensores sobre el pig, 200 Hz, ATEX Zona 2.</p><a href="#">Ver tecnología ›</a></div>
       <div class="tech rev"><div class="pais">REINO UNIDO</div><h3>Pipeline Innovations</h3><p>Pathfinder: pig de espuma que mide el diámetro interno con bajo riesgo de atascarse.</p><a href="#">Ver tecnología ›</a></div>
+      <div class="tech rev"><div class="pais">CANADÁ</div><h3>Integrity Products</h3><p>Puertos de inspección y mitigación de corrosión bajo aislamiento: tapones de drenaje, separadores, envolturas.</p><a href="#">Ver tecnología ›</a></div>
     </div>
   </div>
 </section>
