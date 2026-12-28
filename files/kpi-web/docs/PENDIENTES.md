@@ -1,0 +1,11 @@
+- **Resuelto:** las tres representaciones principales son RPC-Tec, Sentris DeepSense y Pipeline Innovations. Integrity Products queda con `visible: false`, junto con su solución y su módulo.
+- Logo en vector (SVG o AI) y manual de identidad: confirmar tipografías y usos. El PNG recibido ya se aplicó (naranja #FF6600, negro).
+- Fichas técnicas de Pipeline Innovations (capacidades de Pathfinder y módulo inercial), de RPC-Tec (rugosidad, retiro de agua) y confirmación de la herramienta con sensor Sentris.
+- Plazo de respuesta al cliente y persona responsable.
+- Servicios propios de KPI; revisar con el contador si vender productos exige actividad de comercio en el CIIU (solo hay 0910, 3312, 4290).
+- Equipo, HSEQ; aprobar misión propuesta y valores.
+- Fotos y logos de las representadas.
+- SMTP, repositorio git, correo administrador.
+- Política de datos (abogado).
+- RPC-Tec: autorizar el caso marcado como propietario; corregir “18″ × 50 km (43,5 millas)” (50 km son unas 31 millas).
+- Validar los textos marcados **En revisión:** de CONTENIDO.md: hero, cómo trabajamos, valores, qué hace KPI, quiénes somos, pasos de abordaje.

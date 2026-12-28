@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPI Asset Management Solutions — Ficha técnica de la solución</title>
+<meta name="description" content="Verificación del paso interno, limpieza configurada a la línea y verificación con datos: la solución de integridad de activos como ficha técnica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#FF6600; --black:#0A0A0A; --graphite:#1F1F1F; --gray:#5C5C5C;
+  --line:#E7E5E1; --paper:#F5F4F2; --bg:#FFFFFF; --text:#1A1A1A; --accent-ink:#B24700;
+  --font-head:"Roboto Condensed","Arial Narrow",sans-serif;
+  --font-sans:"Roboto",system-ui,sans-serif;
+  --font-mono:"Roboto Mono",ui-monospace,monospace;
+  --radius:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);color:var(--text);background:var(--bg);line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;font-family:var(--font-head);font-weight:700;font-size:1rem;padding:12px 24px;border-radius:var(--radius);text-decoration:none;border:0;cursor:pointer}
+.btn-orange{background:var(--orange);color:#000}
+.btn-ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px rgba(245,244,242,.4)}
+/* header oscuro, denso */
+header{background:var(--black);position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.nav img{height:40px;width:auto}
+.nav nav{display:flex;align-items:center;gap:22px}
+.nav nav a{color:#C9C7C3;text-decoration:none;font-family:var(--font-mono);font-size:.8rem}
+.nav nav a:hover{color:#fff}
+.nav nav a.cta{background:var(--orange);color:#000;font-weight:700;padding:8px 14px;border-radius:var(--radius);font-family:var(--font-head);font-size:.95rem}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:22px;height:2px;background:var(--paper);margin:5px 0}
+/* hero ficha */
+.hero{background:var(--black);color:var(--paper);padding:56px 0 64px}
+.hero-grid{display:grid;grid-template-columns:6fr 6fr;gap:44px;align-items:start}
+.kicker{font-family:var(--font-mono);font-size:.8rem;color:var(--orange);margin-bottom:10px}
+h1{font-family:var(--font-head);font-weight:700;font-size:clamp(1.9rem,3.8vw,3.4rem);line-height:1.06}
+.enrev{margin-top:16px;color:#C9C7C3;max-width:56ch}
+.enrev b{color:var(--paper)}
+.acciones{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+/* la ficha */
+.ficha{border:1px solid #33312E;border-radius:var(--radius);overflow:hidden}
+.ficha .cap{display:flex;justify-content:space-between;background:var(--graphite);padding:10px 16px;font-family:var(--font-mono);font-size:.72rem;color:#9B9894}
+.ficha .cap b{color:var(--orange)}
+table.ficha-t{width:100%;border-collapse:collapse;font-size:.86rem}
+table.ficha-t th{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.06em;text-align:left;color:#9B9894;background:#161513;padding:9px 16px;border-bottom:1px solid #33312E}
+table.ficha-t td{padding:11px 16px;border-bottom:1px solid #262421;color:#C9C7C3;vertical-align:top}
+table.ficha-t tr:last-child td{border-bottom:0}
+table.ficha-t td b{color:var(--paper)}
+table.ficha-t td .fuente{display:block;font-family:var(--font-mono);font-size:.68rem;color:#77746F;margin-top:3px}
+/* secciones claras densas */
+section{padding:56px 0}
+.sec-paper{background:var(--paper)}
+.sec-dark{background:var(--black);color:var(--paper)}
+.sec-head{margin-bottom:26px;max-width:76ch}
+.sec-head .num{font-family:var(--font-mono);font-size:.75rem;color:var(--accent-ink)}
+.sec-dark .sec-head .num{color:var(--orange)}
+h2.t{font-family:var(--font-head);font-weight:700;font-size:clamp(1.4rem,2.4vw,2rem);margin-top:4px}
+.sub{color:var(--gray);margin-top:6px}
+.mt14{margin-top:14px}
+.mt22{margin-top:22px}
+.enlace-fuente{color:var(--accent-ink);font-family:var(--font-head);font-weight:700;text-decoration:none}
+.sec-dark .sub{color:#9B9894}
+/* tabla genérica clara */
+table.t{width:100%;border-collapse:collapse;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.88rem}
+table.t th{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.06em;text-align:left;color:var(--gray);background:var(--paper);padding:10px 14px;border-bottom:1px solid var(--line)}
+table.t td{padding:12px 14px;border-bottom:1px solid #EFEEEA;vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+table.t tr:hover td{background:#FBFAF8}
+table.t td b{font-family:var(--font-head)}
+table.t td .mono{font-family:var(--font-mono);font-size:.76rem;color:var(--gray)}
+.rot{display:inline-block;font-family:var(--font-mono);font-size:.68rem;border:1px solid var(--line);border-radius:var(--radius);padding:1px 8px;color:var(--gray)}
+/* método en línea mono */
+.linea{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.paso{flex:1;min-width:150px;background:var(--graphite);padding:16px;position:relative}
+.paso .n{font-family:var(--font-mono);font-size:.7rem;color:var(--orange)}
+.paso h3{font-family:var(--font-head);font-size:.98rem;margin-top:4px}
+.paso:not(:last-child)::after{content:"›";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--orange);font-size:1.2rem;font-weight:700}
+/* cta + footer */
+.cta-final{display:grid;grid-template-columns:3fr 2fr;gap:36px;align-items:center}
+.cta-final p{color:#C9C7C3;margin-top:8px}
+.datos{font-family:var(--font-mono);font-size:.86rem;color:#C9C7C3;line-height:2.1}
+footer{background:var(--black);color:#9B9894;padding:34px 0;border-top:1px solid #262421}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.foot img{height:50px}
+.foot a{color:#9B9894;text-decoration:none;margin-left:16px}
+.foot a:hover{color:var(--paper)}
+/* trazo del chevron al entrar */
+.chev-draw path{stroke:var(--orange);stroke-width:2;fill:rgba(255,102,0,.12);stroke-dasharray:220;stroke-dashoffset:220;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)}
+.chev-draw.in path{stroke-dashoffset:0}
+@media(max-width:1023px){
+  .hero-grid{grid-template-columns:1fr}
+  .linea{flex-direction:column}
+  .paso:not(:last-child)::after{display:none}
+  .cta-final{grid-template-columns:1fr}
+  .scroll-x{overflow-x:auto}
+}
+@media(max-width:639px){
+  .nav nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--black);flex-direction:column;padding:16px 24px;gap:14px}
+  .nav nav.open{display:flex}
+  .burger{display:block}
+  section{padding:40px 0}
+  .btn{width:100%;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .chev-draw path{transition:none;stroke-dashoffset:0}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="#" aria-label="KPI Asset Management Solutions — inicio"><img src="../brand/logo-kpi-on-dark.png" alt="Logo KPI Asset Management Solutions" width="76" height="40"></a>
+    <nav id="menu">
+      <a href="#soluciones">Soluciones</a>
+      <a href="#tecnologias">Tecnologías</a>
+      <a href="#capacidades">Capacidades</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#contacto">Contacto</a>
+      <a class="cta" href="#contacto">Solicitar diagnóstico</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Asset Integrity &amp; Operational Intelligence</div>
+      <h1>Gestión integral y digital de la integridad de activos e infraestructura industrial</h1>
+      <p class="enrev"><b>En revisión:</b> Soluciones especializadas para verificar, limpiar y monitorear ductos y para proteger activos contra la corrosión bajo aislamiento, con tecnología internacional y atención local.</p>
+      <div class="acciones">
+        <a class="btn btn-orange" href="#contacto">Solicitar diagnóstico técnico</a>
+        <a class="btn btn-ghost" href="#soluciones">Ver soluciones</a>
+      </div>
+    </div>
+    <!-- La ficha: la promesa en datos, cada cifra con su fuente -->
+    <div class="ficha" role="img" aria-label="Ficha técnica resumen de la solución">
+      <div class="cap"><span>FICHA · SOLUCIÓN DE INTEGRIDAD</span><b>KPI-AMS</b></div>
+      <table class="ficha-t">
+        <tr><th>ETAPA</th><th>TECNOLOGÍA · PAÍS</th></tr>
+        <tr><td><b>Verificación del paso interno</b><span class="fuente">Pathfinder, pig de espuma, bajo riesgo de atasco</span></td><td>Pipeline Innovations · Reino Unido</td></tr>
+        <tr><td><b>Limpieza configurada a la línea</b><span class="fuente">Herramientas a medida de 2″ a 96″<br>Fuente: RPC-Tec</span></td><td>RPC-Tec · Suiza</td></tr>
+        <tr><td><b>Verificación de la limpieza con datos</b><span class="fuente">Sensores 200 Hz · ATEX Zona 2 · 60 °C · 130 bar<br>Fuente: Sentris Tech</span></td><td>Sentris DeepSense · Italia</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec-paper" id="soluciones">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">03 · SOLUCIONES — CINCO PROBLEMAS, EN SUS PALABRAS</div>
+      <h2 class="t">¿Qué problema necesita resolver?</h2>
+    </div>
+    <div class="scroll-x">
+    <table class="t">
+      <tr><th>INTERÉS</th><th>SOLUCIÓN</th><th>PROBLEMA</th><th>DATOS QUE NECESITAMOS</th></tr>
+      <tr><td class="mono">geometria</td><td><b>Verificación del paso interno</b></td><td>Si no se conoce la geometría interna, pasar una herramienta rígida puede terminar en un atascamiento.</td><td class="mono">Diámetro, espesor, longitud, curvas, historial, daños, fluido impulsor</td></tr>
+      <tr><td class="mono">polvo_negro</td><td><b>Remoción de polvo negro</b></td><td>El polvo negro satura filtros, afecta el desempeño y compromete una inspección en línea.</td><td class="mono">Diámetro, longitud, curvas, presión, caudal, pasadas</td></tr>
+      <tr><td class="mono">depositos</td><td><b>Parafina, incrustaciones y arena</b></td><td>Los depósitos reducen el área de flujo y un raspador convencional puede no retirarlos.</td><td class="mono">Fluido, depósito, diámetro, temperatura, recibo</td></tr>
+      <tr><td class="mono">ili</td><td><b>Alistamiento para inspección en línea</b></td><td>Una línea mal preparada puede producir datos incompletos, sensores dañados y campañas repetidas.</td><td class="mono">Fecha prevista, limpiezas, geometría, incidentes</td></tr>
+      <tr><td class="mono">monitoreo</td><td><b>Verificación de la limpieza con datos</b></td><td>El volumen recuperado no basta para saber si una línea está limpia.</td><td class="mono">Frecuencia, tipo de pig, tratamiento, objetivo</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec-dark" id="como">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">04 · MÉTODO</div>
+      <h2 class="t"><b>En revisión:</b> Cómo trabajamos</h2>
+    </div>
+    <div class="linea">
+      <div class="paso"><div class="n">01</div><h3>Diagnosticar</h3></div>
+      <div class="paso"><div class="n">02</div><h3>Limpiar</h3></div>
+      <div class="paso"><div class="n">03</div><h3>Verificar</h3></div>
+      <div class="paso"><div class="n">04</div><h3>Proteger</h3></div>
+      <div class="paso"><div class="n">05</div><h3>Dar seguimiento</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="capacidades">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">05 · CAPACIDADES</div>
+      <h2 class="t">Qué hace KPI, pieza por pieza</h2>
+      <p class="sub"><b>En revisión:</b> diagnóstico y selección, suministro, acompañamiento en campo, alistamiento de herramientas autorizado, apoyo en obras.</p>
+    </div>
+    <table class="t">
+      <tr><th>MÓDULO PUBLICADO</th><th>FIRMA</th><th>ENLAZA A</th></tr>
+      <tr><td><b>Verificación del paso interno</b></td><td>Pipeline Innovations</td><td class="mono">/soluciones/geometria-ducto/</td></tr>
+      <tr><td><b>Limpieza configurada a la línea</b> <span class="rot">raspado y cepillado según su paso interno</span></td><td>RPC-Tec</td><td class="mono">/soluciones/polvo-negro/</td></tr>
+      <tr><td><b>Verificación de la limpieza con datos</b></td><td>Sentris</td><td class="mono">/soluciones/monitoreo-limpieza/</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="sec-paper" id="experiencia">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">06 · EXPERIENCIA DE NUESTRAS REPRESENTADAS</div>
+      <h2 class="t">Casos rotulados, con su fuente</h2>
+    </div>
+    <div class="scroll-x">
+    <table class="t">
+      <tr><th>ACTIVO</th><th>LUGAR, AÑO</th><th>RETO</th><th>RESULTADO INFORMADO</th><th>ROTULADO</th></tr>
+      <tr><td>3 gasoductos 10″ × 25 km</td><td class="mono">Francia, 2024–2026</td><td>Polvo negro, curvas 1.5D, previo a ILI</td><td>4 pasadas por línea; problema resuelto</td><td><span class="rot">Caso de RPC-Tec</span></td></tr>
+      <tr><td>Gasoducto 24″ × 120 km</td><td class="mono">Francia, 2026</td><td>Polvo negro y aceite de compresor, previo a ILI</td><td>4 pasadas</td><td><span class="rot">Caso de RPC-Tec</span></td></tr>
+      <tr><td>Ensayo de arena 16″</td><td class="mono">Operador australiano, 2024</td><td>Arrastre de arena (8 t en 13 tes)</td><td>Arena transportada</td><td><span class="rot">Caso de RPC-Tec</span></td></tr>
+    </table>
+    </div>
+    <p class="sub mt14"><a href="#" class="enlace-fuente">Ver los 7 casos de la página Experiencia ›</a></p>
+  </div>
+</section>
+
+<section class="sec-dark" id="contacto">
+  <div class="wrap cta-final">
+    <div>
+      <h2 class="t">Cuéntenos la condición de su activo.</h2>
+      <p>Definimos con usted el problema, seleccionamos la solución con el fabricante y acompañamos su aplicación.</p>
+      <div class="acciones mt22"><a class="btn btn-orange" href="#">Solicitar diagnóstico técnico</a></div>
+    </div>
+    <div class="datos">
+      comercialkpi@kpi-amsolutions.com<br>
+      +57 323 490 4388 (también WhatsApp)<br>
+      Carrera 21 # 24-59, Bucaramanga<br>
+      kpi-amsolutions.com
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../brand/logo-on-dark.png" alt="KPI Asset Management Solutions" width="180" height="50">
+    <span>KPI Asset Management Solutions SAS · NIT 901845571-9 · Bucaramanga, Colombia</span>
+    <span><a href="#">Noticias</a><a href="#">HSEQ</a><a href="#">Trabaje con nosotros</a></span>
+  </div>
+</footer>
+
+<script>
+var b=document.getElementById('burger'),m=document.getElementById('menu');
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>
