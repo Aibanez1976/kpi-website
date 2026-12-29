@@ -20,7 +20,7 @@
       var id=v.getAttribute('data-video');
       var f=document.createElement('iframe');
       f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';
-      f.title='Video del fabricante';f.setAttribute('allowfullscreen','');f.loading='lazy';
+      f.title='Video oficial del fabricante';f.setAttribute('allowfullscreen','');f.loading='lazy';
       f.style.position='absolute';f.style.inset='0';f.style.width='100%';f.style.height='100%';f.style.border='0';
       v.appendChild(f);
     });
@@ -53,7 +53,7 @@
     if(d.get('message'))lineas.push('mensaje: '+d.get('message'));
     var asunto='Solicitud de diagnóstico — '+(d.get('company')||'');
     var cuerpo=encodeURIComponent(lineas.join('\n')+'\n\n(Enviado desde kpi-amsolutions.com)');
-    window.location.href='mailto:'+'comercialkpi@kpi-amsolutions.com'+'?subject='+encodeURIComponent(asunto)+'&body='+cuerpo;
+    window.location.href='mailto:comercialkpi@kpi-amsolutions.com?subject='+encodeURIComponent(asunto)+'&body='+cuerpo;
     var ex=document.getElementById('exito');if(ex){ex.hidden=false;ex.scrollIntoView({behavior:'smooth',block:'center'});}
   });}
 })();
