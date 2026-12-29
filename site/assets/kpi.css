@@ -156,31 +156,23 @@ th{font-family:var(--font-head);background:var(--paper)}
 .tech-enlace strong{font-family:var(--font-head);font-size:var(--step-1);color:var(--text)}
 .tech-enlace span.desc{color:var(--gray)}
 .tech-enlace .ir{font-weight:700;color:var(--accent-ink)}
-/* casos como evidencia (banda imagen + línea de tiempo con iconos) */
-.casos-ev{display:flex;flex-direction:column;gap:var(--space-4)}
-.caso-ev{display:grid;grid-template-columns:280px 1fr;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);overflow:hidden;transition:box-shadow var(--fast) var(--ease)}
-.caso-ev:hover{box-shadow:0 14px 34px rgba(10,10,10,.10)}
-.caso-ev .vis{position:relative;min-height:240px;background:var(--paper)}
-.caso-ev .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.caso-ev .vis .band{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:4px;padding:14px 16px 12px;background:linear-gradient(transparent,rgba(8,8,8,.82));color:#fff}
-.caso-ev .vis .tag{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#ffb27a}
-.caso-ev .vis .meta{font-family:var(--font-mono);font-size:.74rem;color:rgba(255,255,255,.85)}
-.caso-ev .cuerpo{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
-.caso-ev .cuerpo h3{margin:0;font-size:var(--step-2);line-height:1.25}
-.paso-ev{display:grid;grid-template-columns:44px 1fr;gap:var(--space-2);align-items:start}
-.paso-ev .ico{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);color:var(--gray)}
-.paso-ev .ico svg{width:22px;height:22px}
-.paso-ev .ico-p{border-color:#e8890c;color:#e8890c}
-.paso-ev .ico-a{border-color:var(--brand-orange);color:var(--brand-orange)}
-.paso-ev.res{background:var(--paper);border-radius:var(--radius);padding:var(--space-2)}
-.paso-ev.res .ico-r{border-color:#1f9d55;color:#1f9d55;background:#fff}
-.paso-ev h4{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink);margin:2px 0 6px}
-.paso-ev p{margin:0}
-.caso-link{align-self:flex-start;display:inline-flex;align-items:center;gap:8px}
+/* casos de estudio: 3 columnas (problema / lo que se hizo / resultado), sin imagen */
+section[id]{scroll-margin-top:84px}
+.casos-col{display:flex;flex-direction:column;gap:var(--space-3)}
+.caso-col{border:1px solid var(--line);border-top:3px solid var(--brand-orange);border-radius:var(--radius);background:var(--bg);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.caso-col .caso-cab{display:flex;flex-direction:column;gap:6px}
+.caso-col .caso-tag{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--brand-orange);font-weight:700}
+.caso-col .caso-meta{font-family:var(--font-mono);font-size:.74rem;color:var(--muted)}
+.caso-col .caso-cab h3{margin:0;font-size:var(--step-2);line-height:1.25}
+.caso-col .caso-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-4);align-items:start}
+.caso-col .col{display:flex;flex-direction:column;gap:8px}
+.caso-col .col h4{margin:0;font-family:var(--font-mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:6px}
+.caso-col .col p{margin:0;color:var(--text-soft);font-size:.95rem;line-height:1.55}
+.caso-col .col:last-child h4{color:var(--brand-orange)}
+.caso-link{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:2px}
 .caso-link svg{width:18px;height:18px}
 @media (max-width:900px){.flujo-paso{grid-template-columns:1fr}.flujo-flecha{display:none}
-.caso-ev{grid-template-columns:1fr}
-.caso-ev .vis{min-height:180px}}
+.caso-col .caso-grid3{grid-template-columns:1fr}}
 /* pestañas */
 .pestanas{display:flex;gap:8px;margin:var(--space-3) 0 var(--space-2)}
 .pestanas button{font-family:var(--font-head);font-weight:700;font-size:1rem;background:none;border:2px solid var(--line);border-radius:var(--radius);padding:10px 20px;cursor:pointer;min-height:44px;transition:border-color var(--fast),color var(--fast),background var(--fast)}

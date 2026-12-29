@@ -32,7 +32,7 @@ EMP = dict(
 NAV = [("Inicio", "index", ""), ("Soluciones", "Soluciones", "soluciones/"),
        ("Tecnologías", "Tecnologías", "tecnologias/"), ("Capacidades", "Capacidades", "capacidades/"),
        ("Experiencia", "Experiencia", "experiencia/"), ("Nosotros", "Nosotros", "nosotros/"),
-       ("Recursos", "Recursos", "recursos/"), ("Contacto", "Contacto", "contacto/")]
+       ("Contacto", "Contacto", "contacto/")]
 
 # Mapas de tecnología (anclas en tecnologias/) y de casos (anclas en experiencia/)
 TECHS = {
@@ -206,33 +206,19 @@ def tech_enlace(slug, prefix=""):
             f'<span class="pais">{t["pais"]}</span><strong>{t["nombre"]}</strong>'
             f'<span class="desc">{t["desc"]}</span><span class="ir">Ver la tecnología →</span></a>')
 
-IMG_CASO = {
-    "RPC-Tec": "../images/rpc-tec-rct.jpg",
-    "Sentris · DeepSense": "../images/sentris-deepsense.jpg",
-    "Pipeline Innovations · Pathfinder": "../images/pipeline-pathfinder.jpg",
-    "Pipeline Innovations · Smart Caliper Tool": "../images/pipeline-pathfinder.jpg",
-    "Integrity Products · MLS™": "../images/integrity-render.jpg",
-    "Integrity Products · Tank Chime Spacer™ + PTFE Spacer Wrap™": "../images/integrity-render.jpg",
-    "Integrity Products · IVS™": "../images/integrity-render.jpg",
-}
-ICO_PROBLEMA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
-ICO_ACCION = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
-ICO_RESULTADO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
 ICO_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
 
-def caso_evidencia(c):
-    img = IMG_CASO.get(c["tag"], "images/rpc-tec-rct.jpg")
+def caso_columnas(c):
     link = (f'<a class="btn-sec caso-link" href="{c["link"]}" rel="noopener" target="_blank">{ICO_LINK}<span>Ver el caso publicado en el sitio del fabricante</span></a>'
             if c.get("link") else "")
-    return f"""<article class="caso-ev revelar">
-<div class="vis"><img src="{img}" alt="" loading="lazy"><div class="band"><span class="tag">{c["tag"]}</span><span class="meta">{c["meta"]}</span></div></div>
-<div class="cuerpo">
-<h3>{c["titulo"]}</h3>
-<div class="paso-ev"><span class="ico ico-p">{ICO_PROBLEMA}</span><div><h4>El problema</h4><p>{c["problema"]}</p></div></div>
-<div class="paso-ev"><span class="ico ico-a">{ICO_ACCION}</span><div><h4>Lo que se hizo</h4><p>{c["hecho"]}</p></div></div>
-<div class="paso-ev res"><span class="ico ico-r">{ICO_RESULTADO}</span><div><h4>Resultado</h4><p>{c["resultado"]}</p></div></div>
-{link}
+    return f"""<article class="caso-col revelar">
+<div class="caso-cab"><span class="caso-tag">{c["tag"]}</span><span class="caso-meta">{c["meta"]}</span><h3>{c["titulo"]}</h3></div>
+<div class="caso-grid3">
+<div class="col"><h4>El problema</h4><p>{c["problema"]}</p></div>
+<div class="col"><h4>Lo que se hizo</h4><p>{c["hecho"]}</p></div>
+<div class="col"><h4>Resultado</h4><p>{c["resultado"]}</p></div>
 </div>
+{link}
 </article>"""
 
 NARRATIVA = ("Las tecnologías representadas aportan más valor cuando las soluciones convencionales no son "
@@ -414,31 +400,23 @@ th{font-family:var(--font-head);background:var(--paper)}
 .tech-enlace strong{font-family:var(--font-head);font-size:var(--step-1);color:var(--text)}
 .tech-enlace span.desc{color:var(--gray)}
 .tech-enlace .ir{font-weight:700;color:var(--accent-ink)}
-/* casos como evidencia (banda imagen + línea de tiempo con iconos) */
-.casos-ev{display:flex;flex-direction:column;gap:var(--space-4)}
-.caso-ev{display:grid;grid-template-columns:280px 1fr;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);overflow:hidden;transition:box-shadow var(--fast) var(--ease)}
-.caso-ev:hover{box-shadow:0 14px 34px rgba(10,10,10,.10)}
-.caso-ev .vis{position:relative;min-height:240px;background:var(--paper)}
-.caso-ev .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.caso-ev .vis .band{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:4px;padding:14px 16px 12px;background:linear-gradient(transparent,rgba(8,8,8,.82));color:#fff}
-.caso-ev .vis .tag{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#ffb27a}
-.caso-ev .vis .meta{font-family:var(--font-mono);font-size:.74rem;color:rgba(255,255,255,.85)}
-.caso-ev .cuerpo{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
-.caso-ev .cuerpo h3{margin:0;font-size:var(--step-2);line-height:1.25}
-.paso-ev{display:grid;grid-template-columns:44px 1fr;gap:var(--space-2);align-items:start}
-.paso-ev .ico{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);color:var(--gray)}
-.paso-ev .ico svg{width:22px;height:22px}
-.paso-ev .ico-p{border-color:#e8890c;color:#e8890c}
-.paso-ev .ico-a{border-color:var(--brand-orange);color:var(--brand-orange)}
-.paso-ev.res{background:var(--paper);border-radius:var(--radius);padding:var(--space-2)}
-.paso-ev.res .ico-r{border-color:#1f9d55;color:#1f9d55;background:#fff}
-.paso-ev h4{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink);margin:2px 0 6px}
-.paso-ev p{margin:0}
-.caso-link{align-self:flex-start;display:inline-flex;align-items:center;gap:8px}
+/* casos de estudio: 3 columnas (problema / lo que se hizo / resultado), sin imagen */
+section[id]{scroll-margin-top:84px}
+.casos-col{display:flex;flex-direction:column;gap:var(--space-3)}
+.caso-col{border:1px solid var(--line);border-top:3px solid var(--brand-orange);border-radius:var(--radius);background:var(--bg);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.caso-col .caso-cab{display:flex;flex-direction:column;gap:6px}
+.caso-col .caso-tag{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--brand-orange);font-weight:700}
+.caso-col .caso-meta{font-family:var(--font-mono);font-size:.74rem;color:var(--muted)}
+.caso-col .caso-cab h3{margin:0;font-size:var(--step-2);line-height:1.25}
+.caso-col .caso-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-4);align-items:start}
+.caso-col .col{display:flex;flex-direction:column;gap:8px}
+.caso-col .col h4{margin:0;font-family:var(--font-mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:6px}
+.caso-col .col p{margin:0;color:var(--text-soft);font-size:.95rem;line-height:1.55}
+.caso-col .col:last-child h4{color:var(--brand-orange)}
+.caso-link{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:2px}
 .caso-link svg{width:18px;height:18px}
 @media (max-width:900px){.flujo-paso{grid-template-columns:1fr}.flujo-flecha{display:none}
-.caso-ev{grid-template-columns:1fr}
-.caso-ev .vis{min-height:180px}}
+.caso-col .caso-grid3{grid-template-columns:1fr}}
 /* pestañas */
 .pestanas{display:flex;gap:8px;margin:var(--space-3) 0 var(--space-2)}
 .pestanas button{font-family:var(--font-head);font-weight:700;font-size:1rem;background:none;border:2px solid var(--line);border-radius:var(--radius);padding:10px 20px;cursor:pointer;min-height:44px;transition:border-color var(--fast),color var(--fast),background var(--fast)}
@@ -1022,20 +1000,20 @@ secs = ""
 for i, (titulo, sub, cs, slug) in enumerate(grupos):
     cards = ""
     for c in cs:
-        cards += caso_evidencia(c)
+        cards += caso_columnas(c)
     secs += f"""<section class="{'seccion-paper' if i % 2 == 0 else ''}" id="{slug}">
 <div class="contenedor">
 <p class="etiqueta">Casos de estudio</p>
 <h2>{titulo}</h2>
 <p class="lead">{sub}</p>
-<div class="casos-ev">{cards}</div>
+<div class="casos-col">{cards}</div>
 </div>
 </section>"""
 body = f"""<section class="hero">
 <div class="contenedor">
 <p class="sobre">Casos de estudio</p>
 <h1>Lo que la tecnología hizo en campo</h1>
-<p class="lead">Cada caso se lee como una evidencia: el problema, lo que se hizo y el resultado, con la tecnología representada y el enlace al caso publicado por el fabricante.</p>
+<p class="lead">Cada caso expone el problema, lo que se hizo y el resultado, con el enlace al caso publicado por el fabricante cuando lo hay.</p>
 <ul class="chips">{''.join(f'<li><a href="#{g[3]}">{g[0]}</a></li>' for g in grupos)}</ul>
 </div>
 </section>
