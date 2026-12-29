@@ -129,6 +129,19 @@ th{font-family:var(--font-head);background:var(--paper)}
 .seccion-oscura .caso .rotulo{color:var(--brand-orange)}
 .caso .resultado{font-family:var(--font-mono);color:var(--accent-ink)}
 .seccion-oscura .caso .resultado{color:var(--brand-orange)}
+/* casos detallados */
+.lista-casos{display:grid;gap:var(--space-3)}
+.caso-detalle{border:1px solid var(--line);border-left:6px solid var(--brand-orange);border-radius:var(--radius);padding:var(--space-3);background:var(--bg);transition:transform var(--fast) var(--ease),box-shadow var(--fast) var(--ease)}
+.caso-detalle:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(10,10,10,.08)}
+.caso-detalle .etiqueta{margin-bottom:6px}
+.caso-cab h3{margin:2px 0 4px;font-size:var(--step-1)}
+.caso-cab p{margin:0}
+.caso-cuerpo{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin-top:var(--space-2)}
+.caso-cuerpo h4{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink);margin:0 0 6px}
+.caso-cuerpo p{margin:0}
+.caso-cuerpo .resultado{font-family:var(--font-mono);color:var(--accent-ink)}
+.caso-detalle > p.nota{margin:var(--space-2) 0 0}
+@media (max-width:900px){.caso-cuerpo{grid-template-columns:1fr;gap:var(--space-2)}}
 /* pestañas */
 .pestanas{display:flex;gap:8px;margin:var(--space-3) 0 var(--space-2)}
 .pestanas button{font-family:var(--font-head);font-weight:700;font-size:1rem;background:none;border:2px solid var(--line);border-radius:var(--radius);padding:10px 20px;cursor:pointer;min-height:44px;transition:border-color var(--fast),color var(--fast),background var(--fast)}

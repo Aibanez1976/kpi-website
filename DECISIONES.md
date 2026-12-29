@@ -44,3 +44,11 @@ Registro de decisiones del proyecto (fuente complementaria a `files/KPI-web_docu
 - Casos: título "Casos de estudio", sin rótulos por fabricante; se añaden 3 casos de Sentris.
   Textos fieles a lo publicado por los fabricantes.
 - Recursos: galería de videos oficiales con carga al hacer clic.
+
+## 2026-12-29 — Casos de estudio ampliados (problema -> solucion -> resultado)
+
+- Se abrieron las paginas de detalle de casos de cada fabricante (no solo los titulos): 4 casos de Pipeline Innovations (case-studies), 3 de Integrity Products (case_studies) y 3 de Sentris DeepSense, via reader r.jina.ai; los 7 casos de RPC-Tec provienen del documento v6 (no hay detalle publico adicional).
+- Cada caso en experiencia/ va en 3 columnas: El problema / Lo que se hizo / Resultado, con enlace "Ver el caso publicado" cuando existe.
+- La pagina separa los casos por empresa con anclas (#rpc-tec, #sentris, #pipeline, #integrity).
+- Home: 3 casos destacados (RPC-Tec, Sentris, Pipeline Innovations) en una columna.
+- Fichas tecnicas anadidas: RPC-Tec (2" a 96", materiales, fabricacion) e Integrity Drain Plug (PPS, 250 C, 152,4 mm x 17 mm, 0,75 mm; API 583, NORSOK M-001).
