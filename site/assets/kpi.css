@@ -142,6 +142,41 @@ th{font-family:var(--font-head);background:var(--paper)}
 .caso-cuerpo .resultado{font-family:var(--font-mono);color:var(--accent-ink)}
 .caso-detalle > p.nota{margin:var(--space-2) 0 0}
 @media (max-width:900px){.caso-cuerpo{grid-template-columns:1fr;gap:var(--space-2)}}
+/* flujo problema -> solución -> tecnología */
+.flujo{display:grid;gap:var(--space-2);margin:var(--space-3) 0}
+.flujo-paso{display:grid;grid-template-columns:44px 1fr;gap:var(--space-2);align-items:start;border:1px solid var(--line);border-left:5px solid var(--brand-orange);border-radius:var(--radius);background:var(--bg);padding:var(--space-2) var(--space-3)}
+.flujo-paso .num{font-family:var(--font-mono);font-weight:700;color:var(--accent-ink);font-size:1.1rem}
+.flujo-paso h3{margin:0 0 4px;font-size:var(--step-1)}
+.flujo-paso p{margin:0;color:var(--gray)}
+.flujo-flecha{justify-self:center;color:var(--brand-orange);font-size:1.4rem;line-height:1}
+/* tarjeta de tecnología enlazada */
+.tech-enlace{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);padding:var(--space-3);text-decoration:none;transition:transform var(--fast) var(--ease),box-shadow var(--fast) var(--ease),border-color var(--fast)}
+.tech-enlace:hover,.tech-enlace:focus{transform:translateY(-4px);box-shadow:0 12px 26px rgba(10,10,10,.10);border-color:var(--brand-orange)}
+.tech-enlace .pais{font-family:var(--font-mono);font-size:.78rem;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase}
+.tech-enlace strong{font-family:var(--font-head);font-size:var(--step-1);color:var(--text)}
+.tech-enlace span.desc{color:var(--gray)}
+.tech-enlace .ir{font-weight:700;color:var(--accent-ink)}
+/* casos compactos (infografía) + modal */
+.casos-mini{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.caso-mini{border:1px solid var(--line);border-left:6px solid var(--brand-orange);border-radius:var(--radius);background:var(--bg);padding:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2);transition:transform var(--fast) var(--ease),box-shadow var(--fast) var(--ease)}
+.caso-mini:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(10,10,10,.08)}
+.caso-mini .cab{display:flex;flex-direction:column;gap:4px}
+.caso-mini h3{margin:0;font-size:var(--step-1)}
+.caso-mini .meta{font-family:var(--font-mono);font-size:.78rem;color:var(--gray)}
+.caso-mini .res{border-top:1px dashed var(--line);padding-top:var(--space-2);font-family:var(--font-mono);color:var(--accent-ink)}
+.caso-mini .ver{align-self:flex-start}
+dialog.caso-modal{border:1px solid var(--line);border-radius:var(--radius);max-width:860px;width:calc(100% - 32px);padding:0;background:var(--bg);color:var(--text)}
+dialog.caso-modal::backdrop{background:rgba(10,10,10,.6)}
+.caso-modal .modal-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-2);padding:var(--space-3);border-bottom:1px solid var(--line);background:var(--paper)}
+.caso-modal .modal-cab h3{margin:4px 0}
+.caso-modal .cerrar{background:none;border:2px solid var(--line);border-radius:var(--radius);width:40px;height:40px;font-size:1.2rem;cursor:pointer;flex:none;transition:border-color var(--fast)}
+.caso-modal .cerrar:hover{border-color:var(--brand-orange)}
+.caso-modal .modal-cuerpo{padding:var(--space-3);display:grid;gap:var(--space-3)}
+.caso-modal .paso{border-left:5px solid var(--brand-orange);padding-left:var(--space-2)}
+.caso-modal .paso h4{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink);margin:0 0 6px}
+.caso-modal .paso p{margin:0}
+.caso-modal .modal-pie{padding:var(--space-3);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:var(--space-2)}
+@media (max-width:900px){.flujo-paso{grid-template-columns:1fr}.flujo-flecha{display:none}}
 /* pestañas */
 .pestanas{display:flex;gap:8px;margin:var(--space-3) 0 var(--space-2)}
 .pestanas button{font-family:var(--font-head);font-weight:700;font-size:1rem;background:none;border:2px solid var(--line);border-radius:var(--radius);padding:10px 20px;cursor:pointer;min-height:44px;transition:border-color var(--fast),color var(--fast),background var(--fast)}

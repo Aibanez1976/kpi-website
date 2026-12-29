@@ -52,3 +52,11 @@ Registro de decisiones del proyecto (fuente complementaria a `files/KPI-web_docu
 - La pagina separa los casos por empresa con anclas (#rpc-tec, #sentris, #pipeline, #integrity).
 - Home: 3 casos destacados (RPC-Tec, Sentris, Pipeline Innovations) en una columna.
 - Fichas tecnicas anadidas: RPC-Tec (2" a 96", materiales, fabricacion) e Integrity Drain Plug (PPS, 250 C, 152,4 mm x 17 mm, 0,75 mm; API 583, NORSOK M-001).
+
+## 2026-12-29 — Rediseño centrado en el problema (revisión integral)
+
+- Feedback: la vinculación capacidades/soluciones/tecnologías no era consistente; la columna "Respaldo" (país) no interesa; los casos estaban muy cargados de texto.
+- Soluciones: cada problema ahora fluye 01 El problema -> 02 La solución -> 03 Con esta tecnología, con tarjeta de tecnología ENLAZADA a tecnologias/#ancla. Se quitó el "Cómo lo abordamos" repetido por sección (ahora una sola vez, "Cómo trabajamos"). CTA después de mostrar solución+tecnología. Sección final "soluciones combinadas" (varios fabricantes).
+- Capacidades: la matriz cambió "Respaldo" (país) por "Tecnología que lo resuelve" (enlace) y "Casos relacionados" (enlace). Sin columna de país.
+- Experiencia: casos compactos (infografía) en grid; cada tarjeta abre un modal <dialog> con el detalle completo sin salir de la página, y enlaza el caso publicado del fabricante dentro. Menos texto en página.
+- Datos: ningún dato nuevo; se reorganizó el existente. Tecnologías y casos siguen siendo fieles a la fuente oficial.
