@@ -14,17 +14,28 @@
   document.querySelectorAll('.revelar').forEach(function(x){io.observe(x);});
   var pausa=document.querySelector('.pausa-btn');
   if(pausa){pausa.addEventListener('click',function(){var f=document.querySelector('.ducto-figura');f.classList.toggle('pausa');pausa.textContent=f.classList.contains('pausa')?'Reanudar animación':'Pausar animación';});}
-  document.querySelectorAll('.video-clic').forEach(function(v){
-    v.addEventListener('click',function(){
-      if(v.querySelector('iframe'))return;
-      var id=v.getAttribute('data-video');
-      var f=document.createElement('iframe');
-      f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';
-      f.title='Video oficial del fabricante';f.setAttribute('allowfullscreen','');f.loading='lazy';
-      f.style.position='absolute';f.style.inset='0';f.style.width='100%';f.style.height='100%';f.style.border='0';
-      v.appendChild(f);
-    });
-  });
+  function hidratar(v){
+    if(v.getAttribute('data-hydrated'))return;
+    v.setAttribute('data-hydrated','1');
+    var id=v.getAttribute('data-video');
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
+    f.title='Video oficial del fabricante';
+    f.setAttribute('allowfullscreen','');
+    f.setAttribute('loading','lazy');
+    f.setAttribute('allow','accelerometer; encrypted-media; gyroscope; picture-in-picture');
+    f.style.position='absolute';f.style.inset='0';f.style.width='100%';f.style.height='100%';f.style.border='0';
+    var cap=v.querySelector('span');if(cap)cap.hidden=true;
+    v.appendChild(f);
+  }
+  function hidratarVideos(){
+    var vs=document.querySelectorAll('.video-clic');
+    if(!('IntersectionObserver' in window)){vs.forEach(hidratar);return;}
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){hidratar(e.target);io2.unobserve(e.target);}});},{rootMargin:'200px'});
+    vs.forEach(function(v){io2.observe(v);});
+  }
+  if(document.readyState==='complete'){setTimeout(hidratarVideos,300);}
+  else{window.addEventListener('load',function(){setTimeout(hidratarVideos,300);});}
   var q=new URLSearchParams(location.search);
   var inter=q.get('interest');
   if(inter){var sel=document.querySelector('select[name=interest]');if(sel)sel.value=inter;}
