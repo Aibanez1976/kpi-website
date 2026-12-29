@@ -36,17 +36,6 @@
   }
   if(document.readyState==='complete'){setTimeout(hidratarVideos,300);}
   else{window.addEventListener('load',function(){setTimeout(hidratarVideos,300);});}
-  // modal de casos (no abandona la página)
-  document.querySelectorAll('[data-caso-abrir]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var d=document.getElementById(btn.getAttribute('data-caso-abrir'));
-      if(d&&d.showModal)d.showModal();
-    });
-  });
-  document.querySelectorAll('dialog.caso-modal').forEach(function(d){
-    d.querySelectorAll('.cerrar').forEach(function(x){x.addEventListener('click',function(){d.close();});});
-    d.addEventListener('click',function(e){if(e.target===d)d.close();});
-  });
   var q=new URLSearchParams(location.search);
   var inter=q.get('interest');
   if(inter){var sel=document.querySelector('select[name=interest]');if(sel)sel.value=inter;}

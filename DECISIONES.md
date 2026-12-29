@@ -60,3 +60,22 @@ Registro de decisiones del proyecto (fuente complementaria a `files/KPI-web_docu
 - Capacidades: la matriz cambió "Respaldo" (país) por "Tecnología que lo resuelve" (enlace) y "Casos relacionados" (enlace). Sin columna de país.
 - Experiencia: casos compactos (infografía) en grid; cada tarjeta abre un modal <dialog> con el detalle completo sin salir de la página, y enlaza el caso publicado del fabricante dentro. Menos texto en página.
 - Datos: ningún dato nuevo; se reorganizó el existente. Tecnologías y casos siguen siendo fieles a la fuente oficial.
+
+## 2026-12-29 — Experiencia: bandas de evidencia (rediseño gráfico)
+
+Tras feedback de que las tarjetas seguían siendo "texto después de texto" y que la
+descripción resultaba retadora, se investigaron tendencias (línea de tiempo
+problema→acción→resultado, marcos de imagen, cifras destacadas) y la guía de
+diseño (craft-floor: evitar grids de tarjetas idénticas, bordes de un solo lado y
+glifos en vez de iconos reales).
+
+- Cada caso es ahora una **banda de evidencia**: imagen del fabricante a la
+  izquierda con banda oscura (etiqueta + metadata), y a la derecha título +
+  línea de tiempo con iconos SVG reales (problema / lo que se hizo / resultado),
+  el resultado con fondo destacado y, cuando existe, el botón "Ver el caso
+  publicado en el sitio del fabricante" (enlace oficial, se conserva).
+- Se conserva todo el texto (problema/acción/resultado) en línea; ya no hay
+  modal — el detalle se lee completo en la propia banda.
+- Hero reescrito ("Lo que la tecnología hizo en campo"), tono neutro.
+- Verificado desktop + móvil: imagen carga (ruta ../images/), iconos nítidos,
+  enlace clicable, sin desbordes. 17 bandas, 10 enlaces oficiales.

@@ -156,27 +156,31 @@ th{font-family:var(--font-head);background:var(--paper)}
 .tech-enlace strong{font-family:var(--font-head);font-size:var(--step-1);color:var(--text)}
 .tech-enlace span.desc{color:var(--gray)}
 .tech-enlace .ir{font-weight:700;color:var(--accent-ink)}
-/* casos compactos (infografía) + modal */
-.casos-mini{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.caso-mini{border:1px solid var(--line);border-left:6px solid var(--brand-orange);border-radius:var(--radius);background:var(--bg);padding:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2);transition:transform var(--fast) var(--ease),box-shadow var(--fast) var(--ease)}
-.caso-mini:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(10,10,10,.08)}
-.caso-mini .cab{display:flex;flex-direction:column;gap:4px}
-.caso-mini h3{margin:0;font-size:var(--step-1)}
-.caso-mini .meta{font-family:var(--font-mono);font-size:.78rem;color:var(--gray)}
-.caso-mini .res{border-top:1px dashed var(--line);padding-top:var(--space-2);font-family:var(--font-mono);color:var(--accent-ink)}
-.caso-mini .ver{align-self:flex-start}
-dialog.caso-modal{border:1px solid var(--line);border-radius:var(--radius);max-width:860px;width:calc(100% - 32px);padding:0;background:var(--bg);color:var(--text)}
-dialog.caso-modal::backdrop{background:rgba(10,10,10,.6)}
-.caso-modal .modal-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-2);padding:var(--space-3);border-bottom:1px solid var(--line);background:var(--paper)}
-.caso-modal .modal-cab h3{margin:4px 0}
-.caso-modal .cerrar{background:none;border:2px solid var(--line);border-radius:var(--radius);width:40px;height:40px;font-size:1.2rem;cursor:pointer;flex:none;transition:border-color var(--fast)}
-.caso-modal .cerrar:hover{border-color:var(--brand-orange)}
-.caso-modal .modal-cuerpo{padding:var(--space-3);display:grid;gap:var(--space-3)}
-.caso-modal .paso{border-left:5px solid var(--brand-orange);padding-left:var(--space-2)}
-.caso-modal .paso h4{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink);margin:0 0 6px}
-.caso-modal .paso p{margin:0}
-.caso-modal .modal-pie{padding:var(--space-3);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:var(--space-2)}
-@media (max-width:900px){.flujo-paso{grid-template-columns:1fr}.flujo-flecha{display:none}}
+/* casos como evidencia (banda imagen + línea de tiempo con iconos) */
+.casos-ev{display:flex;flex-direction:column;gap:var(--space-4)}
+.caso-ev{display:grid;grid-template-columns:280px 1fr;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);overflow:hidden;transition:box-shadow var(--fast) var(--ease)}
+.caso-ev:hover{box-shadow:0 14px 34px rgba(10,10,10,.10)}
+.caso-ev .vis{position:relative;min-height:240px;background:var(--paper)}
+.caso-ev .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.caso-ev .vis .band{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:4px;padding:14px 16px 12px;background:linear-gradient(transparent,rgba(8,8,8,.82));color:#fff}
+.caso-ev .vis .tag{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#ffb27a}
+.caso-ev .vis .meta{font-family:var(--font-mono);font-size:.74rem;color:rgba(255,255,255,.85)}
+.caso-ev .cuerpo{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.caso-ev .cuerpo h3{margin:0;font-size:var(--step-2);line-height:1.25}
+.paso-ev{display:grid;grid-template-columns:44px 1fr;gap:var(--space-2);align-items:start}
+.paso-ev .ico{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);color:var(--gray)}
+.paso-ev .ico svg{width:22px;height:22px}
+.paso-ev .ico-p{border-color:#e8890c;color:#e8890c}
+.paso-ev .ico-a{border-color:var(--brand-orange);color:var(--brand-orange)}
+.paso-ev.res{background:var(--paper);border-radius:var(--radius);padding:var(--space-2)}
+.paso-ev.res .ico-r{border-color:#1f9d55;color:#1f9d55;background:#fff}
+.paso-ev h4{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink);margin:2px 0 6px}
+.paso-ev p{margin:0}
+.caso-link{align-self:flex-start;display:inline-flex;align-items:center;gap:8px}
+.caso-link svg{width:18px;height:18px}
+@media (max-width:900px){.flujo-paso{grid-template-columns:1fr}.flujo-flecha{display:none}
+.caso-ev{grid-template-columns:1fr}
+.caso-ev .vis{min-height:180px}}
 /* pestañas */
 .pestanas{display:flex;gap:8px;margin:var(--space-3) 0 var(--space-2)}
 .pestanas button{font-family:var(--font-head);font-weight:700;font-size:1rem;background:none;border:2px solid var(--line);border-radius:var(--radius);padding:10px 20px;cursor:pointer;min-height:44px;transition:border-color var(--fast),color var(--fast),background var(--fast)}
