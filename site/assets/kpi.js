@@ -67,4 +67,23 @@
     window.location.href='mailto:comercialkpi@kpi-amsolutions.com?subject='+encodeURIComponent(asunto)+'&body='+cuerpo;
     var ex=document.getElementById('exito');if(ex){ex.hidden=false;ex.scrollIntoView({behavior:'smooth',block:'center'});}
   });}
+  /* Anclas confiables: el scroll por hash se calcula ANTES de que carguen las
+     imagenes lazy y cae corto (queda mostrando el bloque de arriba, p.ej. el
+     video de Sentris, en vez de la seccion pedida). Re-ajustamos tras la carga
+     completa, tras un reflow tardio y ante cualquier hashchange. */
+  function saltarAHash(){
+    var id=(location.hash||'').replace(/^#/,'');
+    if(!id)return;
+    var el=document.getElementById(id);if(!el)return;
+    var h=document.documentElement,prev=h.style.scrollBehavior;
+    h.style.scrollBehavior='auto';        /* salto instantaneo y exacto */
+    el.scrollIntoView({block:'start'});  /* respeta section[id]{scroll-margin-top} */
+    h.style.scrollBehavior=prev;
+  }
+  if(location.hash){
+    requestAnimationFrame(saltarAHash);
+    window.addEventListener('load',function(){requestAnimationFrame(saltarAHash);});
+    setTimeout(function(){requestAnimationFrame(saltarAHash);},600);
+  }
+  window.addEventListener('hashchange',saltarAHash);
 })();

@@ -221,3 +221,10 @@ input:hover,select:hover,textarea:hover{border-color:var(--graphite)}
 .pie .legal{border-top:1px solid var(--graphite);margin-top:var(--space-4);padding-top:var(--space-2);color:var(--gray);font-size:.85rem}
 .nota{color:var(--gray);font-size:.9rem}
 .mt24{margin-top:24px}
+
+/* ---- Ondas naranjas de fondo: ATRAS de todo, no tapan, en movimiento ---- */
+:root{--kpi-orange:#FF6600}
+.kpi-waves{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body{background:var(--paper)}
+.cabecera,main,.pie{position:relative;z-index:1}
+.hero{background:transparent}
